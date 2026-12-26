@@ -90,3 +90,8 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
 }
+
+// Build output goes to the internal disk. On exFAT/FAT external drives macOS creates
+// "._*" companion files that break Android's resource processing. Remove this line if the
+// project lives on a normal (APFS/ext4/NTFS) disk.
+layout.buildDirectory.set(file("${System.getProperty("user.home")}/.gradle-builds/sms-gateway/app"))
